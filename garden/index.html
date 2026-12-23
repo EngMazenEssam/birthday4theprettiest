@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>I coded you a garden</title>
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <script defer src="js/animation.js"></script>
+  <script defer src="js/flowers.js"></script>
+  <script defer src="js/chapters.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+
+<body>
+
+  <audio
+    id="bgMusic"
+    src="./assets/Money-music.mp3"
+    loop
+    preload="auto"
+  ></audio>
+
+  <!-- Countdown Screen -->
+  <div id="countdownScreen" class="countdown-screen">
+    <div class="countdown-content">
+
+      <p class="countdown-label">
+        A LITTLE SOMETHING FOR YOU
+      </p>
+
+      <h1>Dear Malak,</h1>
+
+      <p class="countdown-message">
+        Your little garden is waiting...
+      </p>
+
+      <div class="countdown-timer">
+
+        <div class="time-box">
+          <span id="countDays">00</span>
+          <small>DAYS</small>
+        </div>
+
+        <div class="time-box">
+          <span id="countHours">00</span>
+          <small>HOURS</small>
+        </div>
+
+        <div class="time-box">
+          <span id="countMinutes">00</span>
+          <small>MINUTES</small>
+        </div>
+
+        <div class="time-box">
+          <span id="countSeconds">00</span>
+          <small>SECONDS</small>
+        </div>
+
+      </div>
+
+      <p class="countdown-date">
+        JANUARY 04, 2027 · 12:00 AM
+      </p>
+
+      <div class="countdown-heart">♡</div>
+
+    </div>
+  </div>
+
+<body>
+  <canvas id=c></canvas>
+  <header><span>M / M &nbsp; — &nbsp; A PRIVATE GIFT</span><span>BOTANICAL STUDY 01</span></header>
+  <div id=end><small>FOR MALAK</small>
+    <h1>Happy Birthday,<br><i>Malak.</i></h1>
+    <p>Real flowers may fade, so I made you a garden that never will.</p><em>With love, Mazen</em>
+  </div>
+  <footer><span id=status>AWAITING CREATION</span>
+    <div><button id=next>CONTINUE →</button><button id=replay>REPLAY</button></div>
+  </footer>
+  <div id=intro>
+    <div style="font:10px Arial;letter-spacing:5px;color:#b98a99">A DIGITAL LOVE LETTER</div>
+    <h1>I coded you<br><i>a garden.</i></h1>
+    <p>Something that would never wilt.</p>
+    <div><button id=start>BEGIN THE CREATION &nbsp; ↗</button></div>
+  </div>
+  <section id="chapter"></section><canvas id="storm"></canvas><noscript>
+    <div style="position:fixed;bottom:12%;left:5%;right:5%;z-index:20;background:#222;padding:15px;text-align:center">
+      JavaScript is disabled in this viewer. Open this file in Chrome on a computer.</div>
+  </noscript>
+</body>
+
+</html>
