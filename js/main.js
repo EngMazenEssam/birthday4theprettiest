@@ -106,5 +106,5 @@ function startCountdown() {
   countdownInterval = setInterval(updateCountdown, 1000);
 }
 
-// startCountdown();
-countdownScreen.style.display = 'none';
+startCountdown();
+// countdownScreen.style.display = 'none';

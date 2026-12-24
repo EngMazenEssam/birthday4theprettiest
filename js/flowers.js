@@ -1,2 +1,155 @@
-function drawFlower(i) { let cv = document.querySelector('#f' + i), ctx = cv.getContext('2d'), open = seen.has(i); ctx.clearRect(0, 0, 120, 240); let r = () => Math.random(); ctx.strokeStyle = '#72885c'; ctx.lineWidth = 1; for (let k = 0; k < 60; k++) { ctx.beginPath(); ctx.moveTo(60 + r() * 5, 240); ctx.quadraticCurveTo(35 + r() * 20, 150, 60 + r() * 4, 70); ctx.stroke() } for (let k = 0; k < 800; k++) { let u = r(), v = r(); let x = 60 + (u - .5) * 65 * Math.sin(v * Math.PI), y = 120 + v * 65; ctx.fillStyle = 'rgba(120,155,85,.5)'; ctx.fillRect(x, y, 1, 1) } for (let j = 0; j < 6; j++) { let a = j * Math.PI / 3; for (let k = 0; k < 650; k++) { let u = r(), v = (r() - .5) * 2, rad = (open ? 48 : 22) * u, side = v * Math.sin(Math.PI * u) * (open ? 15 : 7), x = 60 + Math.cos(a) * rad - Math.sin(a) * side, y = 65 + Math.sin(a) * rad + Math.cos(a) * side; ctx.fillStyle = `rgba(${160 + Math.floor(r() * 95)},${65 + Math.floor(r() * 110)},${110 + Math.floor(r() * 100)},.8)`; ctx.fillRect(x, y, 1, 1) } } }
-  function discover(i) { seen.add(i); document.querySelectorAll('.flower')[i].classList.add('found'); drawFlower(i); document.querySelector('#note').textContent = seen.size === 7 ? 'If I could give you a flower for every little thing I love about you, the whole world would be a garden.' : '[Your reason ' + (i + 1) + '] — ' + seen.size + ' of 7 discovered' }
+
+function initPaintGarden() {
+  const garden = document.querySelector('#paintGarden');
+  const clearButton = document.querySelector('#clearGarden');
+
+  if (!garden || !clearButton) return;
+
+  const flowers = [];
+
+  const MAX_FLOWERS = 250;
+  const MIN_DISTANCE = 30;
+  const MIN_INTERVAL = 60;
+
+  const flowerImages = [
+    './assets/lily-1.png',
+    './assets/lily-2.png',
+    './assets/lily-3.png',
+    './assets/lilium.png'
+  ];
+
+  let lastX = null;
+  let lastY = null;
+  let lastTime = 0;
+
+  // Preload flower images
+  flowerImages.forEach(src => {
+    const img = new Image();
+    img.src = src;
+  });
+
+  function plantFlower(x, y) {
+    const now = performance.now();
+
+    if (now - lastTime < MIN_INTERVAL) return;
+
+    if (
+      lastX !== null &&
+      Math.hypot(x - lastX, y - lastY) < MIN_DISTANCE
+    ) {
+      return;
+    }
+
+    lastX = x;
+    lastY = y;
+    lastTime = now;
+
+    const hint = garden.querySelector('#gardenHint');
+
+    if (hint) {
+      hint.classList.add('fade-out');
+    }
+
+    const flower = document.createElement('div');
+
+    flower.className = 'painted-flower';
+
+    const size = 65 + Math.random() * 65;
+    const rotation = (Math.random() - 0.5) * 100;
+
+    flower.style.left = `${x}px`;
+    flower.style.top = `${y}px`;
+
+    flower.style.setProperty('--size', `${size}px`);
+    flower.style.setProperty('--rotation', `${rotation}deg`);
+    flower.style.setProperty('--duration', `${3 + Math.random() * 3}s`);
+    flower.style.setProperty('--delay', `${-Math.random() * 4}s`);
+
+    const img = document.createElement('img');
+
+    img.src = flowerImages[
+      Math.floor(Math.random() * flowerImages.length)
+    ];
+
+    img.alt = '';
+    img.draggable = false;
+
+    flower.appendChild(img);
+    garden.appendChild(flower);
+
+    flowers.push(flower);
+
+    if (flowers.length > MAX_FLOWERS) {
+      const oldest = flowers.shift();
+      oldest.remove();
+    }
+
+    createSparkle(x, y);
+  }
+
+  function createSparkle(x, y) {
+    const sparkle = document.createElement('span');
+
+    sparkle.className = 'garden-sparkle';
+
+    sparkle.textContent = '✧';
+
+    sparkle.style.left = `${x}px`;
+    sparkle.style.top = `${y}px`;
+
+    garden.appendChild(sparkle);
+
+    sparkle.addEventListener(
+      'animationend',
+      () => sparkle.remove(),
+      { once: true }
+    );
+  }
+
+  function handlePointer(event) {
+    if (
+      event.pointerType === 'touch' &&
+      event.type === 'pointermove' &&
+      event.buttons === 0
+    ) {
+      return;
+    }
+
+    const rect = garden.getBoundingClientRect();
+
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+
+    if (
+      x < 0 || x > rect.width ||
+      y < 0 || y > rect.height
+    ) {
+      return;
+    }
+
+    plantFlower(x, y);
+  }
+
+  garden.addEventListener('pointermove', handlePointer);
+  garden.addEventListener('pointerdown', handlePointer);
+
+  garden.addEventListener('pointerleave', () => {
+    lastX = null;
+    lastY = null;
+  });
+
+  clearButton.addEventListener('click', () => {
+    garden.querySelectorAll(
+      '.painted-flower, .garden-sparkle'
+    ).forEach(element => element.remove());
+
+    flowers.length = 0;
+
+    lastX = null;
+    lastY = null;
+    lastTime = 0;
+
+    garden.querySelector('#gardenHint')
+      ?.classList.remove('fade-out');
+  });
+}

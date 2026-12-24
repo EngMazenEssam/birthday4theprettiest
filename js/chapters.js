@@ -115,7 +115,7 @@ function render(n) {
   // Chapter 1: Our memories
   if (n === 1) {
     title = 'Pretty at every age';
-    sub = 'II — THE THINGS WE KEEP';
+    sub = 'II — THE MOON, THROUGH THE YEARS.';
 
     body = `
 
@@ -137,45 +137,38 @@ function render(n) {
         `).join('')}
       </div>
 
-      <div class="note" id="note">
-        Choose a photograph.
-      </div>
     `;
 
     advance = 'Enter the garden';
   }
 
   // Chapter 2: The flowers
+
+  // Chapter 2: Paint your own garden
   if (n === 2) {
-    title = 'A garden made for you.';
-    sub = 'III — SEVEN LITTLE REASONS';
+    title = 'Everywhere you go, flowers bloom.';
+    sub = 'III — A GARDEN OF YOUR OWN';
 
     body = `
-      <p>Touch each flower to discover what it holds.</p>
+      <p>Move your mouse and let your little garden bloom.</p>
 
-      <div class="garden">
-        ${Array.from({ length: 7 }, (_, i) => `
-          <button
-            aria-label="Flower ${i + 1}"
-            class="flower ${seen.has(i) ? 'found' : ''}"
-            style="
-              --l: ${i * 12 + 2}%;
-              --b: ${[0, 16, 5, 25, 7, 19, 0][i]}%;
-              --d: ${i * 0.3}s;
-            "
-            onclick="discover(${i})"
-          >
-            <canvas
-              width="120"
-              height="240"
-              id="f${i}"
-            ></canvas>
-          </button>
-        `).join('')}
+      <div class="paint-garden" id="paintGarden">
+
+        <div class="garden-hint" id="gardenHint">
+          <span>✧</span>
+          <small>Move here to create something beautiful</small>
+        </div>
+
       </div>
 
-      <div class="note" id="note">
-        ${seen.size} of 7 flowers discovered
+      <div class="garden-controls">
+        <button id="clearGarden" type="button">
+          ↻ &nbsp; Start over
+        </button>
+      </div>
+
+      <div class="note">
+        Even the smallest touch from you makes things more beautiful.
       </div>
     `;
 
@@ -299,7 +292,7 @@ function render(n) {
       ${body}
 
       ${advance
-        ? `
+      ? `
           <button
             class="advance"
             onclick="go(${n + 1})"
@@ -307,16 +300,14 @@ function render(n) {
             ${advance} →
           </button>
         `
-        : ''
-      }
+      : ''
+    }
     </div>
   `;
 
   if (n === 2) {
-    for (let i = 0; i < 7; i++) {
-      drawFlower(i);
-    }
-  }
+  initPaintGarden();
+}
 
   if (n === 4) {
     initRunaway();
@@ -328,7 +319,7 @@ function skipDate() {
 
   try {
     localStorage.removeItem('malak-date-choice');
-  } catch (e) {}
+  } catch (e) { }
 
   go(5);
 }
@@ -478,7 +469,7 @@ function confirmPlace() {
       'malak-date-choice',
       places[selected]
     );
-  } catch (e) {}
+  } catch (e) { }
 
   go(5);
 }
@@ -499,6 +490,6 @@ const music = document.querySelector('#bgMusic');
 music.volume = 0.35;
 
 document.querySelector('#next').onclick = () => {
-  music.play().catch(() => {});
+  music.play().catch(() => { });
   go(1);
 };

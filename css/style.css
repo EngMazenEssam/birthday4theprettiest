@@ -672,3 +672,224 @@
     gap: 10px;
   }
 }
+
+
+/* =================================
+   PAINT YOUR OWN GARDEN
+   ================================= */
+
+.paint-garden {
+  position: relative;
+
+  width: min(920px, 90vw);
+  height: clamp(240px, 42vh, 420px);
+
+  margin: 28px auto 16px;
+
+  overflow: hidden;
+  isolation: isolate;
+  touch-action: none;
+
+  cursor: crosshair;
+
+  border: 1px solid rgba(220, 170, 190, 0.12);
+  border-radius: 12px;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(90, 35, 55, 0.16),
+      transparent 75%
+    ),
+    #0a0b0d;
+
+  box-shadow:
+    inset 0 0 70px rgba(0, 0, 0, 0.4),
+    0 15px 60px rgba(0, 0, 0, 0.2);
+}
+
+.garden-hint {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 18px;
+
+  color: #bb8c9f;
+
+  pointer-events: none;
+
+  transition: opacity 0.8s ease;
+}
+
+.garden-hint span {
+  font-size: 42px;
+  font-weight: 300;
+  animation: gardenPulse 3s ease-in-out infinite;
+}
+
+.garden-hint small {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 14px;
+  opacity: 0.65;
+}
+
+.garden-hint.fade-out {
+  opacity: 0;
+}
+
+.painted-flower {
+  position: absolute;
+
+  width: var(--size);
+  height: var(--size);
+
+  pointer-events: none;
+
+  transform: translate(-50%, -50%);
+
+  animation: flowerBloom 0.85s
+    cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.painted-flower img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  transform: rotate(var(--rotation));
+
+  animation:
+    flowerSway var(--duration)
+    ease-in-out var(--delay) infinite;
+
+  user-select: none;
+}
+
+.garden-sparkle {
+  position: absolute;
+
+  color: #f4c4db;
+  font-size: 18px;
+
+  pointer-events: none;
+
+  text-shadow: 0 0 12px #f4a8ce;
+
+  animation: gardenSparkle 1.2s ease-out forwards;
+}
+
+.garden-controls {
+  display: flex;
+  justify-content: center;
+
+  margin: 12px 0 22px;
+}
+
+.garden-controls button {
+  padding: 10px 22px;
+
+  border: 1px solid rgba(220, 170, 190, 0.2);
+  border-radius: 4px;
+
+  background: transparent;
+  color: #c69baa;
+
+  font-size: 11px;
+  letter-spacing: 2px;
+
+  cursor: pointer;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.garden-controls button:hover {
+  background: rgba(220, 170, 190, 0.1);
+  color: #ffe1ec;
+  border-color: #c69baa;
+}
+
+@keyframes flowerBloom {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.1);
+  }
+
+  70% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes flowerSway {
+  0%, 100% {
+    transform: rotate(calc(var(--rotation) - 4deg));
+  }
+
+  50% {
+    transform: rotate(calc(var(--rotation) + 4deg));
+  }
+}
+
+@keyframes gardenSparkle {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -65px) scale(1.4);
+  }
+}
+
+@keyframes gardenPulse {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(0.9);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .painted-flower,
+  .painted-flower img,
+  .garden-hint span {
+    animation: none;
+  }
+}
+
+/* Normal cursor */
+html, body, body * {
+  cursor: url('../assets/Normal Select.cur'), auto !important;
+}
+
+/* Buttons and links */
+button, button *, a, a * {
+  cursor: url('../assets/Link Select.cur'), pointer !important;
+}
+
+/* Painting the garden */
+.paint-garden, .paint-garden * {
+  cursor: url('../assets/Precision Select.cur'), crosshair !important;
+}

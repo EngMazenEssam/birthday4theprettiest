@@ -1,0 +1,45 @@
+﻿[Wait]
+Path=Busy.cur
+
+[SizeNWSE]
+Path=Diagonal Resize 1.cur
+
+[SizeNESW]
+Path=Diagonal Resize 2.cur
+
+[Help]
+Path=Help Select.cur
+
+[SizeWE]
+Path=Horizontal Resize.cur
+
+[NWPen]
+Path=Handwriting.cur
+
+[Hand]
+Path=Link Select.cur
+
+[SizeAll]
+Path=Move.cur
+
+[Arrow]
+Path=Normal Select.cur
+
+[Crosshair]
+Path=Precision Select.cur
+
+[IBeam]
+Path=Text Select.cur
+
+[No]
+Path=Unavailable.cur
+
+[SizeNS]
+Path=Vertical Resize.cur
+
+[AppStarting]
+Path=Working in Background.cur
+
+[UpArrow]
+Path=Alternate Select.cur
+
