@@ -18,18 +18,15 @@ const places = [
 const memories = [
   {
     src: './assets/memory-1.jpg',
-    title: 'Memory 1',
-    note: '[Your personal caption for memory 1]',
+    title: 'Cute mot y3ny',
   },
   {
     src: './assets/memory-3.jpg',
-    title: 'Memory 3',
-    note: '[Your personal caption for memory 3]',
+    title: 'Like a princess',
   },
   {
     src: './assets/memory-2.jpg',
-    title: 'Memory 2',
-    note: '[Your personal caption for memory 2]',
+    title: 'ela salaty tb3n mn so8rk',
   },
 ];
 
@@ -117,11 +114,10 @@ function render(n) {
 
   // Chapter 1: Our memories
   if (n === 1) {
-    title = 'Our little memories.';
+    title = 'Pretty at every age';
     sub = 'II — THE THINGS WE KEEP';
 
     body = `
-      <p>Every photograph has a story.</p>
 
       <div class="album">
         ${memories.map((item, index) => `
@@ -132,7 +128,6 @@ function render(n) {
               --d: ${index * 0.22}s;
               --x: ${(index - 1) * 40}vw;
             "
-            onclick="memory(${index})"
           >
             <span>
               <img src="${item.src}" alt="${item.title}">
