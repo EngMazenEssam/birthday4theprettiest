@@ -190,7 +190,7 @@ function render(n) {
 
       <div class="garden-controls">
         <button id="clearGarden" type="button">
-          ↻ &nbsp; Start over
+          Start over &nbsp;↻
         </button>
       </div>
 
@@ -225,7 +225,6 @@ function render(n) {
     advance = 'Choose our next memory';
   }
 
-  // Chapter 4: Choose our next adventure
   
   // Chapter 4: Choose our next adventure
   if (n === 4) {
