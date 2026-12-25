@@ -276,10 +276,6 @@ function render(n) {
           aria-live="polite"
         ></div>
 
-        <button class="skip-date" onclick="skipDate()">
-          Not today — skip for now
-        </button>
-
       </div>
     `;
 

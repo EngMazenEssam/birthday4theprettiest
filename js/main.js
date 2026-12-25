@@ -36,7 +36,7 @@ requestAnimationFrame(frame);
 
 
 const targetDate = new Date(
-  '2027-01-04T00:00:00+02:00'
+  '2027-01-07T00:00:00+02:00'
 ).getTime();
 
 // const targetDate = Date.now() + 15000; (for testing purposes)
