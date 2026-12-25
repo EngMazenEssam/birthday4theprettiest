@@ -238,6 +238,6 @@ function startCountdown() {
   }
 }
 
-// startCountdown();
+startCountdown();
 
-countdownScreen.style.display = 'none';
+// countdownScreen.style.display = 'none';
