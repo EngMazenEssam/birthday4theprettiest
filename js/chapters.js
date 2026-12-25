@@ -9,9 +9,36 @@ let busy = false;
 let selected = -1;
 
 const places = [
-  'A dinner together',
-  'A cozy café',
-  'A sunset walk',
+  'Arcade (ana 3ayez de)',
+  'Mall',
+  'Ay activity b2a Dream park b2a ay haga',
+];
+
+const placeDetails = [
+  {
+    title: 'Arcade',
+    description: 'Ana 3ayez de',
+    images: [
+      './assets/arcade-1.jpg',
+      './assets/arcade-2.jpg'
+    ]
+  },
+  {
+    title: 'Mall',
+    description: 'food and walking together.',
+    images: [
+      './assets/mall-1.jpg',
+      './assets/mall-2.jpg'
+    ]
+  },
+  {
+    title: 'An Adventure',
+    description: 'Dream Park b2a aw ay activity.',
+    images: [
+      './assets/adventure-1.jpg',
+      './assets/adventure-2.jpg'
+    ]
+  }
 ];
 
 // Memory 3 is in the middle.
@@ -177,16 +204,16 @@ function render(n) {
 
   // Chapter 3: The letter
   if (n === 3) {
-    title = 'From me, to you.';
+    title = 'From me to you.';
     sub = 'IV — A LETTER';
 
     body = `
       <div class="paper">
         <em>Dear Malak,</em>
 
-        <p>[Your personal letter will appear here.]</p>
+        <p dir="rtl" lang="ar" class="arabic-letter">كل سنة وانتي طيبة يا ملوكة ويا رب تفضلي دايمًا مبسوطة في حياتك وإن شاء الله فترة العشرينات تبقى أحلى فترة في حياتك، وتحققي فيها كل اللي نفسك فيه ونفضل سوا وأشوفك أنجح وأشطر دكتورة في الدنيا ويا رب أفضل جنبك في كل خطوة حلوة في حياتك، وأشوفك دايمًا بتكبري وبتنجحي وبتحققي أحلامك. ❤️</p>
 
-        <p>[A space for the words only you can write.]</p>
+        <p>Ktbt franco haset bhaga ghareba mlnash gher elAraby</p>
 
         <em>
           With love,<br>
@@ -199,53 +226,67 @@ function render(n) {
   }
 
   // Chapter 4: Choose our next adventure
+  
+  // Chapter 4: Choose our next adventure
   if (n === 4) {
-    title = 'You choose our next memory.';
+    title = 'Where should we go next?';
     sub = 'V — OUR NEXT ADVENTURE';
 
     body = `
-      <p>Enough digital memories. Let's make a real one.</p>
+      <div class="adventure-page">
 
-      <div class="destinations">
-        ${places.map((place, index) => `
-          <button
-            class="destination"
-            onclick="choosePlace(${index})"
-          >
-            <span>0${index + 1} / A POSSIBLE ADVENTURE</span>
+        <p class="adventure-subtitle">
+          Enough digital memories. Let's make a real one.
+        </p>
 
-            <strong>${place}</strong>
+        <div class="adventure-options">
+          ${placeDetails.map((place, index) => `
+            <button
+              class="adventure-card"
+              onclick="choosePlace(${index})"
+              aria-pressed="false"
+            >
+              <span class="adventure-number">
+                0${index + 1} / THE PLAN
+              </span>
 
-            <small>Explore →</small>
+              <strong>${place.title}</strong>
+
+              <p>${place.description}</p>
+
+              <small>Explore →</small>
+            </button>
+          `).join('')}
+        </div>
+
+        <div
+          id="placeDetail"
+          class="adventure-detail"
+          aria-live="polite"
+        ></div>
+
+        <div class="escape-zone">
+          <button id="runaway" type="button">
+            Nope, I'm staying home.
           </button>
-        `).join('')}
-      </div>
+        </div>
 
-      <div class="escape-zone">
-        <button id="runaway" type="button">
-          Nope, I'm staying home.
+        <div
+          class="escape-hint"
+          id="escapeHint"
+          aria-live="polite"
+        ></div>
+
+        <button class="skip-date" onclick="skipDate()">
+          Not today — skip for now
         </button>
+
       </div>
-
-      <div
-        class="escape-hint"
-        id="escapeHint"
-        aria-live="polite"
-      ></div>
-
-      <button class="skip-date" onclick="skipDate()">
-        Not today — skip for now
-      </button>
-
-      <div
-        id="placeDetail"
-        class="placeDetail"
-        aria-live="polite"
-      ></div>
     `;
 
     advance = '';
   }
+
 
   // Chapter 5: Final birthday message
   if (n === 5) {
@@ -441,27 +482,61 @@ function memory(i) {
   });
 }
 
+
 function choosePlace(i) {
   selected = i;
 
-  document.querySelectorAll('.destination').forEach((element, index) => {
-    element.classList.toggle('chosen', i === index);
-  });
+  const place = placeDetails[i];
+  const detail = document.querySelector('#placeDetail');
 
-  document.querySelector('#placeDetail').innerHTML = `
-    <div class="ticket">
-      <small>OUR NEXT MEMORY</small>
+  document.querySelectorAll('.adventure-card')
+    .forEach((element, index) => {
+      const chosen = i === index;
 
-      <h3>${places[i]}</h3>
+      element.classList.toggle('chosen', chosen);
+      element.setAttribute('aria-pressed', chosen);
+    });
 
-      <p>Just you and me.</p>
+  detail.innerHTML = `
+    <div class="adventure-preview">
 
-      <button onclick="confirmPlace()">
-        LET’S GO HERE →
-      </button>
+      <div class="adventure-gallery">
+        ${place.images.map((image, index) => `
+          <div
+            class="adventure-photo"
+            style="--photo-delay: ${index * 0.15}s"
+          >
+            <img
+              src="${image}"
+              alt="${place.title} — photo ${index + 1}"
+            >
+
+            <span>0${index + 1} — THE VIBE</span>
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="adventure-confirmation">
+
+        <small>OUR NEXT MEMORY</small>
+
+        <h3>${place.title}</h3>
+
+        <p>${place.description}</p>
+
+        <button
+          class="adventure-confirm"
+          onclick="confirmPlace()"
+        >
+          LET'S GO HERE →
+        </button>
+
+      </div>
+
     </div>
   `;
 }
+
 
 function confirmPlace() {
   try {

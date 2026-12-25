@@ -893,3 +893,578 @@ button, button *, a, a * {
 .paint-garden, .paint-garden * {
   cursor: url('../assets/Precision Select.cur'), crosshair !important;
 }
+
+
+/* ===============================
+   MIDNIGHT BIRTHDAY REVEAL
+   =============================== */
+
+#countdownScreen.final-countdown::after {
+  content: '';
+
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(220, 90, 145, 0.24),
+    transparent 70%
+  );
+
+  opacity: var(--countdown-glow, 0);
+
+  transition: opacity 0.8s ease;
+}
+
+.countdown-beat {
+  display: inline-block;
+
+  animation: countdownBeat 0.85s ease-out;
+}
+
+@keyframes countdownBeat {
+  0% {
+    transform: scale(1);
+  }
+
+  25% {
+    transform: scale(1.28);
+    color: #ffd3e5;
+    text-shadow: 0 0 30px #e58bad;
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Fullscreen celebration */
+
+#birthdayReveal {
+  position: fixed;
+  inset: 0;
+
+  z-index: 99999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+  isolation: isolate;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      #321321 0%,
+      #140c15 45%,
+      #08090b 85%
+    );
+
+  transition:
+    opacity 1.3s ease,
+    visibility 1.3s ease;
+}
+
+#birthdayReveal.birthday-exit {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Soft pink flash */
+
+.birthday-flash {
+  position: absolute;
+  inset: 0;
+
+  z-index: 5;
+
+  pointer-events: none;
+
+  background: radial-gradient(
+    circle at center,
+    #fff4f8,
+    #e5a3c0 35%,
+    transparent 85%
+  );
+
+  animation: birthdayFlash 1.7s ease-out forwards;
+}
+
+@keyframes birthdayFlash {
+  0% {
+    opacity: 0.95;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Birthday message */
+
+.birthday-message {
+  position: relative;
+
+  z-index: 3;
+
+  padding: 24px;
+
+  text-align: center;
+
+  color: #f9e7ed;
+
+  pointer-events: none;
+}
+
+.birthday-message > span {
+  display: block;
+
+  margin-bottom: 25px;
+
+  font-size: 10px;
+  letter-spacing: 6px;
+
+  color: #cb90aa;
+
+  animation: birthdayText 1.4s 0.5s both;
+}
+
+.birthday-message h1 {
+  margin: 0;
+
+  font-family: Georgia, serif;
+
+  font-size: clamp(48px, 8vw, 112px);
+
+  font-weight: 400;
+  line-height: 1.05;
+
+  text-shadow:
+    0 0 45px rgba(232, 130, 175, 0.2);
+
+  animation: birthdayText 1.7s 0.8s both;
+}
+
+.birthday-message h1 i {
+  color: #eaa9c5;
+
+  font-weight: 400;
+}
+
+.birthday-message p {
+  margin-top: 28px;
+
+  font-family: Georgia, serif;
+  font-size: clamp(13px, 1.5vw, 19px);
+  font-style: italic;
+
+  color: #c6a7b5;
+
+  animation: birthdayText 1.5s 1.7s both;
+}
+
+.birthday-star {
+  margin-top: 32px;
+
+  color: #f0b5cf;
+
+  font-size: 28px;
+
+  animation: birthdayText 1.5s 2s both;
+}
+
+@keyframes birthdayText {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Falling petals */
+
+.birthday-petals {
+  position: absolute;
+  inset: 0;
+
+  z-index: 2;
+
+  overflow: hidden;
+
+  pointer-events: none;
+}
+
+.birthday-petal {
+  position: absolute;
+
+  top: -40px;
+  left: var(--x);
+
+  width: var(--size);
+  height: calc(var(--size) * 1.5);
+
+  border-radius: 80% 15% 80% 15%;
+
+  opacity: 0;
+
+  animation:
+    birthdayPetalFall var(--duration)
+    var(--delay) linear both;
+}
+
+@keyframes birthdayPetalFall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -40px, 0)
+      rotate(0deg);
+  }
+
+  15% {
+    opacity: 0.85;
+  }
+
+  80% {
+    opacity: 0.7;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(
+      var(--drift),
+      110vh,
+      0
+    ) rotate(var(--spin));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .birthday-petal,
+  .birthday-flash,
+  .countdown-beat {
+    animation: none;
+  }
+
+  .birthday-message > * {
+    animation: none;
+  }
+}
+
+
+.arabic-letter {
+  text-align: right;
+  font-style: normal;
+  font-size: 18px;
+  line-height: 1.9;
+}
+
+
+/* ===================================
+   OUR NEXT ADVENTURE
+   =================================== */
+
+.adventure-page {
+  width: min(1000px, 90vw);
+  margin: 0 auto;
+}
+
+.adventure-subtitle {
+  color: #bca5ae;
+  font-family: Georgia, serif;
+  font-style: italic;
+  margin-bottom: 32px;
+}
+
+.adventure-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* Destination cards */
+
+.adventure-card {
+  position: relative;
+  overflow: hidden;
+
+  min-height: 175px;
+  padding: 24px;
+
+  text-align: left;
+  border: 1px solid rgba(210, 155, 180, 0.2);
+  border-radius: 8px;
+
+  background: linear-gradient(
+    145deg,
+    #1b141a,
+    #0d0d10
+  );
+
+  color: #f4e5eb;
+
+  transition:
+    transform 0.4s ease,
+    border-color 0.4s ease,
+    background 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.adventure-card:hover {
+  transform: translateY(-6px);
+  border-color: #b87d98;
+
+  box-shadow:
+    0 15px 40px rgba(180, 80, 120, 0.12);
+}
+
+.adventure-card.chosen {
+  border-color: #e2a1bd;
+
+  background: linear-gradient(
+    145deg,
+    #38202e,
+    #151016
+  );
+
+  box-shadow:
+    0 0 30px rgba(220, 120, 160, 0.12);
+}
+
+.adventure-number {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #bd829c;
+}
+
+.adventure-card strong {
+  display: block;
+  margin-top: 22px;
+
+  font-family: Georgia, serif;
+  font-size: clamp(23px, 2.8vw, 34px);
+  font-weight: 400;
+}
+
+.adventure-card p {
+  color: #bda5af;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 12px 0 20px;
+}
+
+.adventure-card small {
+  color: #e8a9c4;
+  letter-spacing: 1px;
+  font-size: 11px;
+}
+
+.adventure-card.chosen::after {
+  content: '✓';
+
+  position: absolute;
+  top: 18px;
+  right: 18px;
+
+  color: #edb2cc;
+}
+
+/* Preview gallery */
+
+.adventure-detail:not(:empty) {
+  margin-top: 28px;
+}
+
+.adventure-preview {
+  animation: adventureReveal 0.65s ease both;
+}
+
+.adventure-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.adventure-photo {
+  position: relative;
+
+  height: clamp(160px, 26vh, 300px);
+
+  overflow: hidden;
+  border-radius: 8px;
+
+  border: 1px solid rgba(220, 160, 190, 0.15);
+
+  animation:
+    adventureReveal 0.7s
+    var(--photo-delay) both;
+}
+
+.adventure-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  filter: brightness(0.88) saturate(0.9);
+
+  transition:
+    transform 0.7s ease,
+    filter 0.5s ease;
+}
+
+.adventure-photo:hover img {
+  transform: scale(1.07);
+  filter: brightness(1) saturate(1);
+}
+
+.adventure-photo::after {
+  content: '';
+
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+
+  background: linear-gradient(
+    transparent 55%,
+    rgba(0, 0, 0, 0.65)
+  );
+}
+
+.adventure-photo span {
+  position: absolute;
+  bottom: 15px;
+  left: 18px;
+  z-index: 1;
+
+  color: #f2d8e3;
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+/* Confirmation */
+
+.adventure-confirmation {
+  padding: 24px 16px 10px;
+  text-align: center;
+}
+
+.adventure-confirmation > small {
+  color: #bd829c;
+  font-size: 9px;
+  letter-spacing: 4px;
+}
+
+.adventure-confirmation h3 {
+  margin: 14px 0 8px;
+
+  color: #f8e6ee;
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: 34px;
+}
+
+.adventure-confirmation p {
+  color: #c9aab8;
+  font-style: italic;
+  margin-bottom: 20px;
+}
+
+.adventure-confirm {
+  padding: 14px 32px;
+
+  color: #f9e1eb;
+  background: rgba(190, 100, 140, 0.12);
+
+  border: 1px solid #bb809b;
+  border-radius: 4px;
+
+  font-size: 11px;
+  letter-spacing: 3px;
+
+  transition:
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.adventure-confirm:hover {
+  background: rgba(190, 100, 140, 0.25);
+
+  box-shadow:
+    0 0 25px rgba(220, 130, 170, 0.2);
+}
+
+@keyframes adventureReveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Allow scrolling when photos appear */
+
+#chapter.open {
+  overflow-y: auto;
+}
+
+#chapter:has(.adventure-page) {
+  align-items: flex-start;
+}
+
+#chapter:has(.adventure-page) .body {
+  margin: auto;
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .adventure-options {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .adventure-card {
+    min-height: 125px;
+    padding: 18px;
+  }
+
+  .adventure-card strong {
+    margin-top: 12px;
+  }
+
+  .adventure-gallery {
+    gap: 8px;
+  }
+
+  .adventure-photo {
+    height: 180px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .adventure-preview,
+  .adventure-photo {
+    animation: none;
+  }
+
+  .adventure-card,
+  .adventure-photo img {
+    transition: none;
+  }
+}
